@@ -36,7 +36,7 @@ Todos os astros são desenhados **proceduralmente por shaders GLSL**: não exist
 
 ## 🌐 Demo
 
-Veja funcionando no navegador: **https://ohcarlos.github.io/feira-tech2/**
+Veja funcionando no navegador: **https://laurasferreiras.github.io/feira-tech2/**
 
 ---
 
