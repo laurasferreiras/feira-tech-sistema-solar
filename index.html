@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FEIRA TECH UGB | Sistema Solar Hierárquico</title>
+
+  <!-- Fontes retrô / arcade -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Mapa de importação: permite importar 'three' e 'three/addons/' via ESM -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Overlay de scanlines (puramente decorativo) -->
+  <div class="scanlines"></div>
+
+  <main class="app-shell">
+
+    <!-- ================= CABEÇALHO ================= -->
+    <header class="topbar">
+      <div class="brand">FEIRA TECH <span>UGB</span></div>
+      <div class="subtitle">COMPUTAÇÃO GRÁFICA <b>//</b> DO PIXEL AO JOGO</div>
+    </header>
+
+    <!-- ================= LAYOUT PRINCIPAL ================= -->
+    <section class="layout">
+
+      <!-- ---------- PAINEL DE CONTROLE (esquerda) ---------- -->
+      <aside class="control-panel panel">
+
+        <div class="panel-heading">
+          <span class="tiny-label">SIMULADOR 3D</span>
+          <h1>SISTEMA<br><em>SOLAR</em></h1>
+          <p>Explore como os objetos se conectam em uma hierarquia de transformações.</p>
+        </div>
+
+        <!-- Linha de status -->
+        <div class="status-row">
+          <div class="status"><small>OBJETOS</small><strong>03</strong></div>
+          <div class="status"><small>DIMENSÃO</small><strong>3D</strong></div>
+          <div class="status"><small>HIERARQUIA</small><strong class="cyan">ON</strong></div>
+        </div>
+
+        <!-- Árvore de objetos (hierarquia) -->
+        <div class="section-label">[ ÁRVORE DE OBJETOS ]</div>
+        <div class="tree" id="tree">
+          <button class="tree-node active" data-target="sun">
+            <span class="tree-symbol sun-symbol">●</span> SOL
+            <small>PAI</small>
+          </button>
+          <button class="tree-node child" data-target="earth">
+            <span class="tree-symbol earth-symbol">●</span> TERRA
+            <small>FILHO</small>
+          </button>
+          <button class="tree-node grandchild" data-target="moon">
+            <span class="tree-symbol moon-symbol">●</span> LUA
+            <small>NETO</small>
+          </button>
+        </div>
+
+        <!-- Controles de simulação -->
+        <div class="section-label">[ CONTROLES DE SIMULAÇÃO ]</div>
+
+        <div class="control-group">
+          <label for="speed">VELOCIDADE <output id="speedValue">1.0x</output></label>
+          <input id="speed" type="range" min="0" max="3" value="1" step="0.1">
+        </div>
+
+        <div class="button-grid">
+          <button id="pauseBtn" class="arcade-btn yellow">Ⅱ PAUSAR</button>
+          <button id="hierarchyBtn" class="arcade-btn magenta">◎ HIERARQUIA</button>
+          <button id="orbitsBtn" class="arcade-btn">◌ ÓRBITAS: ON</button>
+          <button id="resetBtn" class="arcade-btn">↻ REINICIAR</button>
+        </div>
+
+        <!-- Cartão de informação do objeto selecionado -->
+        <div class="info-card" id="infoCard">
+          <div class="info-title"><span class="blink">▶</span> OBJETO SELECIONADO</div>
+          <h2 id="infoName">SOL</h2>
+          <p id="infoText">O Sol é o objeto principal. A Terra está organizada como filha dele na hierarquia.</p>
+        </div>
+
+      </aside>
+
+      <!-- ---------- PAINEL VISUAL (direita) ---------- -->
+      <section class="visual-panel panel">
+
+        <div class="visual-top">
+          <span><i class="live-dot"></i> VISUALIZAÇÃO AO VIVO</span>
+          <span class="drag-hint">ARRASTE PARA GIRAR • SCROLL PARA ZOOM</span>
+        </div>
+
+        <!-- Container onde o Three.js injeta o <canvas> -->
+        <div id="scene-container">
+          <div class="scene-crosshair"></div>
+          <div class="scene-label label-sun">SOL</div>
+          <div class="scene-label label-earth">TERRA</div>
+          <div class="scene-label label-moon">LUA</div>
+        </div>
+
+        <!-- Legenda -->
+        <div class="legend">
+          <span><i class="legend-dot sun-dot"></i> SOL</span>
+          <span><i class="legend-dot earth-dot"></i> TERRA</span>
+          <span><i class="legend-dot moon-dot"></i> LUA</span>
+          <span class="legend-note">REPRESENTAÇÃO ILUSTRATIVA</span>
+        </div>
+
+        <!-- Leitura inferior -->
+        <div class="bottom-readout">
+          <div><small>TRANSFORMAÇÃO</small><strong id="transformReadout">ROTAÇÃO + TRANSLAÇÃO</strong></div>
+          <div><small>RELAÇÃO ATUAL</small><strong id="relationReadout">SOL → TERRA → LUA</strong></div>
+        </div>
+
+      </section>
+    </section>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="footer">
+      <span>◀ ▶ CÂMERA</span>
+      <span>● SELECIONE UM OBJETO</span>
+      <span>FEIRA TECH UGB <b>2026</b></span>
+    </footer>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,447 @@
+/* ==========================================================================
+   RESET / BASE
+   ========================================================================== */
+* { box-sizing: border-box; }
+
+:root {
+  --bg:     #050711;
+  --panel:  rgba(8, 15, 34, .88);
+  --line:   #20365c;
+  --cyan:   #00f6ff;
+  --pink:   #ff21d0;
+  --yellow: #ffe52b;
+  --muted:  #8190b3;
+  --green:  #19ff62;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: #eaf4ff;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* Fundo com grade + vinheta radial */
+body {
+  min-height: 100vh;
+  background-image:
+    linear-gradient(rgba(14, 29, 57, .23) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 29, 57, .23) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, #101b3a 0%, #050711 65%);
+  background-size: 32px 32px, 32px 32px, auto;
+  overflow-x: hidden;
+}
+
+/* Scanlines fixas sobre toda a tela */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: .18;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    rgba(0, 0, 0, .45) 1px,
+    transparent 3px,
+    transparent 5px
+  );
+}
+
+/* ==========================================================================
+   ESTRUTURA GERAL
+   ========================================================================== */
+.app-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 34px 18px;
+  position: relative;
+}
+
+/* ==========================================================================
+   CABEÇALHO
+   ========================================================================== */
+.topbar { text-align: center; margin-bottom: 24px; }
+
+.brand {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(19px, 3vw, 34px);
+  letter-spacing: 3px;
+  color: var(--cyan);
+  text-shadow: 0 0 5px var(--cyan), 0 0 18px #00a9ff, 3px 3px 0 #07506d;
+}
+.brand span {
+  color: var(--pink);
+  text-shadow: 0 0 6px var(--pink), 0 0 18px #a000a7;
+}
+
+.subtitle {
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: #94a4c9;
+  margin-top: 13px;
+}
+.subtitle b { color: var(--pink); }
+
+/* ==========================================================================
+   LAYOUT — GRADE DE DOIS PAINÉIS
+   ========================================================================== */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(310px, 390px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Estilo base dos painéis */
+.panel {
+  background: linear-gradient(145deg, rgba(12, 23, 49, .94), rgba(5, 9, 22, .94));
+  border: 1px solid #24416c;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px rgba(0, 246, 255, .06),
+    inset 0 0 28px rgba(15, 45, 90, .16),
+    0 0 24px rgba(0, 0, 0, .45);
+  position: relative;
+}
+.panel:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(0, 246, 255, .08), transparent 28%, transparent 75%, rgba(255, 33, 208, .07));
+}
+
+/* ---------- Painel de Controle ---------- */
+.control-panel { padding: 22px 22px 18px; }
+
+.tiny-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--green);
+}
+
+h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 25px;
+  line-height: 1.55;
+  margin: 13px 0;
+  color: #f4f8ff;
+  text-shadow: 0 0 12px rgba(0, 246, 255, .25);
+}
+h1 em { font-style: normal; color: var(--cyan); }
+
+.panel-heading p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #a6b3d1;
+  margin: 0 0 17px;
+}
+
+/* Linha de status */
+.status-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0 21px;
+}
+.status {
+  border: 1px solid #26395e;
+  background: rgba(3, 8, 20, .65);
+  border-radius: 6px;
+  padding: 9px 8px;
+  text-align: center;
+}
+.status small,
+.bottom-readout small {
+  display: block;
+  color: #7f90b6;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+.status strong {
+  font-family: 'Press Start 2P';
+  font-size: 12px;
+  color: var(--yellow);
+}
+.status .cyan { color: var(--cyan); }
+
+/* Rótulos de seção */
+.section-label {
+  font-size: 11px;
+  color: var(--yellow);
+  letter-spacing: 2px;
+  border-bottom: 1px dashed #34466b;
+  padding-bottom: 8px;
+  margin: 18px 0 10px;
+}
+
+/* ---------- Árvore de objetos ---------- */
+.tree {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+/* Linha vertical tracejada ligando os nós */
+.tree:before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 19px;
+  bottom: 19px;
+  border-left: 1px dashed #3b6388;
+}
+.tree-node {
+  position: relative;
+  z-index: 1;
+  text-align: left;
+  border: 1px solid transparent;
+  background: rgba(4, 10, 25, .55);
+  color: #c8d4ef;
+  padding: 9px 10px;
+  border-radius: 5px;
+  font: 14px 'Share Tech Mono';
+  cursor: pointer;
+  transition: .15s;
+}
+.tree-node:hover,
+.tree-node.active {
+  border-color: var(--cyan);
+  background: rgba(0, 246, 255, .08);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(0, 246, 255, .1);
+}
+.tree-node.child { margin-left: 22px; }
+.tree-node.grandchild { margin-left: 44px; }
+.tree-node small {
+  float: right;
+  font-size: 10px;
+  color: #7486aa;
+}
+.tree-symbol { font-size: 16px; margin-right: 9px; }
+.sun-symbol   { color: var(--yellow); text-shadow: 0 0 8px var(--yellow); }
+.earth-symbol { color: var(--green);  text-shadow: 0 0 8px var(--green); }
+.moon-symbol  { color: #d8e7ff;       text-shadow: 0 0 8px #b7d9ff; }
+
+/* ---------- Slider de velocidade ---------- */
+.control-group label {
+  display: flex;
+  justify-content: space-between;
+  color: #b5c3df;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin: 8px 0;
+}
+output { color: var(--cyan); }
+input[type=range] {
+  width: 100%;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+
+/* ---------- Botões estilo arcade ---------- */
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 13px;
+}
+.arcade-btn {
+  min-height: 38px;
+  background: rgba(5, 12, 29, .8);
+  border: 1px solid #344a77;
+  color: #b8c7e7;
+  border-radius: 6px;
+  font: 11px 'Press Start 2P';
+  font-size: 9px;
+  padding: 8px 5px;
+  cursor: pointer;
+  transition: .15s;
+}
+.arcade-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 12px rgba(0, 246, 255, .18);
+}
+.arcade-btn.yellow  { border-color: var(--yellow); color: var(--yellow); }
+.arcade-btn.magenta { border-color: var(--pink);   color: var(--pink); }
+
+/* ---------- Cartão informativo ---------- */
+.info-card {
+  margin-top: 17px;
+  padding: 13px 14px;
+  background: rgba(2, 7, 19, .72);
+  border: 1px solid #293c62;
+  border-left: 3px solid var(--pink);
+  border-radius: 5px;
+  min-height: 115px;
+}
+.info-title {
+  font-size: 10px;
+  color: var(--pink);
+  letter-spacing: 1px;
+}
+.blink { color: var(--yellow); animation: blink 1s steps(2) infinite; }
+.info-card h2 {
+  font: 15px 'Press Start 2P';
+  color: var(--cyan);
+  margin: 11px 0;
+}
+.info-card p {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #aab9d7;
+  margin: 0;
+}
+
+/* ---------- Painel Visual ---------- */
+.visual-panel {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 650px;
+}
+.visual-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 3px 5px 12px;
+}
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 9px var(--green);
+  margin-right: 7px;
+}
+.drag-hint { color: #8292b5; font-size: 10px; }
+
+/* Container da cena 3D */
+#scene-container {
+  position: relative;
+  flex: 1;
+  min-height: 510px;
+  border: 1px solid #2c416b;
+  border-radius: 7px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #0a1430 0%, #030712 70%);
+  box-shadow: inset 0 0 35px rgba(0, 0, 0, .75);
+}
+#scene-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Crosshair sobre a cena */
+.scene-crosshair {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .2;
+  background-image:
+    linear-gradient(rgba(53, 89, 139, .25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53, 89, 139, .25) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Labels sobre a cena (ocultos por padrão) */
+.scene-label {
+  position: absolute;
+  pointer-events: none;
+  font: 9px 'Press Start 2P';
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px currentColor;
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+/* Legenda inferior */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 13px 5px 10px;
+  color: #9eaccb;
+  font-size: 11px;
+}
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.sun-dot   { background: var(--yellow); box-shadow: 0 0 7px var(--yellow); }
+.earth-dot { background: var(--green);  box-shadow: 0 0 7px var(--green); }
+.moon-dot  { background: #dceaff;       box-shadow: 0 0 7px #dceaff; }
+.legend-note {
+  margin-left: auto;
+  color: #5e7098;
+  font-size: 10px;
+}
+
+/* Leitura inferior do painel visual */
+.bottom-readout {
+  border-top: 1px solid #23395f;
+  padding: 12px 5px 2px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.bottom-readout strong {
+  font-size: 12px;
+  color: var(--cyan);
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+.footer {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  color: #7182a7;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding-top: 17px;
+}
+.footer b { color: var(--pink); }
+
+/* ==========================================================================
+   ANIMAÇÕES / RESPONSIVO
+   ========================================================================== */
+@keyframes blink { 50% { opacity: .2; } }
+
+@media (max-width: 850px) {
+  .app-shell { padding: 18px 14px; }
+  .layout { grid-template-columns: 1fr; }
+  .visual-panel { min-height: 560px; grid-row: 1; }
+  .control-panel { grid-row: 2; }
+  #scene-container { min-height: 440px; }
+  .brand { letter-spacing: 1px; }
+  .footer { gap: 12px; flex-wrap: wrap; font-size: 9px; }
+}
+
+@media (max-width: 480px) {
+  .visual-top { align-items: flex-start; flex-direction: column; }
+  .drag-hint { font-size: 9px; }
+  .visual-panel { min-height: 470px; }
+  #scene-container { min-height: 350px; }
+  .bottom-readout { grid-template-columns: 1fr; }
+  .legend { gap: 10px; }
+  .legend-note { margin-left: 0; width: 100%; }
+  .control-panel { padding: 17px; }
+}
